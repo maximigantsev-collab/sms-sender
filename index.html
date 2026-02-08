@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+        .btn { display: block; padding: 25px; background: #00c853; color: white; 
+               text-decoration: none; border-radius: 15px; font-weight: bold; font-size: 20px; }
+    </style>
+</head>
+<body>
+    <div id="root">Загрузка...</div>
+    <script>
+        // Скрипт берет номер из адреса ссылки
+        const params = new URLSearchParams(window.location.search);
+        const phone = params.get('p'); 
+        const body = "По вашему отклику HHru%0Aудал. менеджер (дом)%0A40ч/гибко, 30+т₽%0AЗвоните )";
+        
+        if (phone) {
+            document.getElementById('root').innerHTML = 
+                `<a class="btn" href="sms:${phone}?body=${body}">ОТПРАВИТЬ SMS НА ${phone}</a>`;
+            // Можно даже сделать авто-переход (раскомментируй строку ниже, если хочешь):
+            // window.location.href = `sms:${phone}?body=${body}`;
+        } else {
+            document.getElementById('root').innerHTML = "Номер не передан в ссылке";
+        }
+    </script>
+</body>
+</html>
